@@ -1,4 +1,4 @@
-## User Data
+##Json
 
 With the team we decided to use our name, age, avatar and our Github, Discord and linkedIn socials as data for the team website. This also had to be the user data on my personal website, but just in case we would decide to add more data to the team website I made a Json file with all the data I could think of.
 
@@ -108,3 +108,46 @@ After sending it to the front-end I could implement it in the place I wanted it.
 In the end it looked like this:
 
 <img src="./docs/assets/userdata.png" alt="image of userdata" height="100">
+
+
+## Front-end rendering
+
+I found out this was not necessary to do this on a server, so I changed the function and made every element that I needed with javascript into the page.
+
+```js
+const fetchUserData = async () => {
+    const userData = await fetch ("./assets/data/data.json");
+    const userDataJson = await userData.json();
+    return userDataJson;
+};
+
+const createUserElements = async () => {
+    const userData = await fetchUserData();
+
+    console.log(userData.bio);
+
+    const userAge = document.createElement('span');
+    userAge.innerHTML = "(" + userData.age + ")";
+
+    const userName = document.createElement('h3');
+    userName.innerHTML = userData.firstName + " " + userData.lastName + " " + userAge.outerHTML;
+
+    const avatar = document.createElement('img');
+    avatar.src = userData.avatar_url;
+    avatar.alt = userData.firstName;
+
+    const userPosition = document.createElement('p');
+    userPosition.innerHTML = userData.work[0].position;
+
+    const dataContainer = document.querySelector('.userData');
+    const bio = document.createElement('p');
+    bio.innerHTML = userData.bio;
+
+    dataContainer.appendChild(avatar);
+    dataContainer.appendChild(userName);
+    dataContainer.appendChild(userPosition);
+
+    const bioContainer = document.querySelector('.bio');
+    bioContainer.appendChild(bio);
+};
+```
