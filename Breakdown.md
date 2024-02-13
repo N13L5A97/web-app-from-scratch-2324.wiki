@@ -1,0 +1,3 @@
+To make sure I have a clear understanding of what I need to do, I made a breakdown of the website. The navigation bar will be on the left side of the page, but to make sure it's still semantic it will be in de header of the website. The header will also contain the avatar and the name, age and profession. In the main section of the website I will have 4 sections: Who am I?, My Music, My Location and Socials.
+
+<img src="./docs/assets/breakdown.png" alt="breakdown sketch" height="300">
