@@ -151,3 +151,70 @@ const createUserElements = async () => {
     bioContainer.appendChild(bio);
 };
 ```
+
+## Footer
+
+I thought of adding content to the socials page but found it more logical to move the social links to the footer. These links were still fetch on the server side so I also changed that. I think the footer looks way better this way.
+
+<img src="./docs/assets/socialsFooter.png" alt="image of footer with socialmedia icons" height="100">
+
+The data was still fetched on the server side so I had to fix that as well. I had some trouble with this because the console.log kept saying "Cannot set properties of null (setting 'href') at insertSocialLinks".
+
+```js
+  const insertSocialLinks = async () => {
+    const userData = await fetchUserData();
+    console.log(userData.socials[0].github);
+
+    const github = document.getElementById('#github');
+    const linkedin = document.getElementById('#linkedin');
+    const discord = document.getElementById('#discord');
+
+    github.href = userData.socials[0].github;
+    linkedin.href = userData.social[0].linkedin;
+    discord.href = userData.social[0].discord;
+}
+```
+
+Since it would be logical to only show the icons in the footer if the links are found I decided to create them all in Javascript.
+
+```js
+  const insertSocialLinks = async () => {
+    const userData = await fetchUserData();
+    console.log(userData.socials[0].linkedIn);
+
+    //create a link for github
+    const github = document.createElement('a');
+    github.href = userData.socials[0].github;
+
+    const githubIcon = document.createElement('img');
+    githubIcon.src = "./assets/icons/github_logo.svg";
+    githubIcon.alt = "Github";
+
+    github.appendChild(githubIcon);
+
+    //create a link for linkedin
+    const linkedin = document.createElement('a');
+    linkedin.href = userData.socials[0].linkedIn;
+
+    const linkedinIcon = document.createElement('img');
+    linkedinIcon.src = "./assets/icons/linkedin_logo.svg";
+    linkedinIcon.alt = "Linkedin";
+
+    linkedin.appendChild(linkedinIcon);
+
+    // create a link for discord
+    const discord = document.createElement('a');
+    discord.href = userData.socials[0].discord;
+
+    const discordIcon = document.createElement('img');
+    discordIcon.src = "./assets/icons/discord_logo.svg";
+    discordIcon.alt = "Discord";
+
+    discord.appendChild(discordIcon);
+
+    const socialsSection = document.querySelector('.socials');
+    socialsSection.appendChild(github);
+    socialsSection.appendChild(linkedin);
+    socialsSection.appendChild(discord);
+}
+```
